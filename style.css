@@ -1,0 +1,456 @@
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #3498db;
+    --accent-color: #e74c3c;
+    --light-color: #ecf0f1;
+    --dark-color: #2c3e50;
+    --white-square: #f0d9b5;
+    --black-square: #b58863;
+    --highlight-color: rgba(52, 152, 219, 0.5);
+    --selected-color: rgba(241, 196, 15, 0.7);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #f5f5f5;
+    color: var(--dark-color);
+    line-height: 1.6;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    max-width: 1400px;
+    margin: 0 auto;
+    background-color: white;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+}
+
+.game-header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.game-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    margin-right: 2rem;
+}
+
+.player-info {
+    display: flex;
+    gap: 2rem;
+}
+
+.player-tag {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+.player-tag.white {
+    background-color: var(--light-color);
+    color: var(--dark-color);
+}
+
+.player-tag.black {
+    background-color: var(--dark-color);
+    color: var(--light-color);
+    border: 1px solid var(--light-color);
+}
+
+.timer {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-top: 0.3rem;
+}
+
+.game-container {
+    display: flex;
+    flex: 1;
+    padding: 1rem;
+    gap: 1rem;
+}
+
+.game-controls {
+    width: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.control-btn {
+    padding: 0.8rem;
+    border: none;
+    border-radius: 5px;
+    background-color: var(--secondary-color);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.2s;
+}
+
+.control-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.control-btn .icon {
+    font-size: 1.2rem;
+}
+
+.control-btn.new-game {
+    background-color: #27ae60;
+}
+
+.control-btn.help {
+    background-color: #f39c12;
+}
+
+.control-btn.settings {
+    background-color: #9b59b6;
+}
+
+.control-btn.exit {
+    background-color: var(--accent-color);
+}
+
+.status-indicator {
+    margin-top: 1rem;
+    padding: 0.8rem;
+    background-color: var(--light-color);
+    border-radius: 5px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.game-board {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.chess-board {
+    display: grid;
+    grid-template-columns: repeat(8, min(10vw, 70px));
+    grid-template-rows: repeat(8, min(10vw, 70px));
+    gap: 0;
+    border: 3px solid var(--dark-color);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.square {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+}
+
+.square-light {
+    background-color: var(--white-square);
+}
+
+.square-dark {
+    background-color: var(--black-square);
+}
+
+.square-highlight {
+    background-color: var(--highlight-color);
+}
+
+.square-highlight::after {
+    content: '';
+    position: absolute;
+    width: 30%;
+    height: 30%;
+    border-radius: 50%;
+    background-color: var(--highlight-color);
+}
+
+.square-selected {
+    background-color: var(--selected-color);
+}
+
+.piece {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: min(7vw, 50px);
+    cursor: grab;
+    transition: transform 0.2s;
+    z-index: 2;
+}
+
+.piece.dragging {
+    opacity: 0.8;
+    transform: scale(1.1);
+    cursor: grabbing;
+}
+
+.piece.white {
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.piece.black {
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+.game-history {
+    width: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.history-container {
+    flex: 1;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 0.5rem;
+    overflow-y: auto;
+    background-color: white;
+    height: 300px;
+}
+
+.history-move {
+    padding: 0.3rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+.captured-pieces {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.white-captured, .black-captured {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem;
+    min-height: 30px;
+    padding: 0.3rem;
+    border-radius: 5px;
+}
+
+.white-captured {
+    background-color: var(--white-square);
+}
+
+.black-captured {
+    background-color: var(--dark-color);
+}
+
+.captured-piece {
+    font-size: 1.2rem;
+}
+
+.game-footer {
+    text-align: center;
+    padding: 1rem;
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 0.9rem;
+}
+
+/* Modal styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(3px);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 5% auto;
+    padding: 2rem;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 700px;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    position: relative;
+    animation: modalFadeIn 0.3s;
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.close {
+    position: absolute;
+    right: 1.5rem;
+    top: 1rem;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #aaa;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close:hover {
+    color: var(--accent-color);
+}
+
+/* Settings */
+.settings-options {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.setting {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.setting label {
+    font-weight: 600;
+    margin-right: 1rem;
+}
+
+.setting input[type="checkbox"] {
+    transform: scale(1.5);
+}
+
+.setting select {
+    padding: 0.5rem;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+}
+
+.save-settings {
+    padding: 0.8rem;
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: background-color 0.2s;
+}
+
+.save-settings:hover {
+    background-color: #2980b9;
+}
+
+/* Animations */
+@keyframes pieceMove {
+    from {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+.piece-move {
+    animation: pieceMove 0.3s ease-in-out;
+}
+
+@keyframes pieceCapture {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(0);
+    }
+}
+
+.piece-capture {
+    animation: pieceCapture 0.2s ease-out;
+}
+
+/* Responsive design */
+@media (max-width: 1000px) {
+    .game-container {
+        flex-direction: column;
+    }
+
+    .game-controls, .game-history {
+        width: 100%;
+    }
+
+    .game-controls {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .control-btn {
+        flex: 1;
+        min-width: 120px;
+    }
+
+    .status-indicator {
+        flex-basis: 100%;
+    }
+
+    .history-container {
+        height: 150px;
+    }
+}
+
+@media (max-width: 600px) {
+    .game-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .player-info {
+        width: 100%;
+        justify-content: space-around;
+    }
+
+    .chess-board {
+        grid-template-columns: repeat(8, min(11vw, 50px));
+        grid-template-rows: repeat(8, min(11vw, 50px));
+    }
+
+    .piece {
+        font-size: min(8vw, 40px);
+    }
+}

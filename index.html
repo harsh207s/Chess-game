@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Chess Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="game-header">
+            <h1>Chess Master</h1>
+            <div class="player-info">
+                <div class="player-tag white">
+                    <span>Player 1 (White)</span>
+                    <div class="timer" id="whiteTimer">15:00</div>
+                </div>
+                <div class="player-tag black">
+                    <span>Player 2 (Black)</span>
+                    <div class="timer" id="blackTimer">15:00</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="game-container">
+            <aside class="game-controls">
+                <button class="control-btn new-game" id="newGameBtn">
+                    <span class="icon">🆕</span> New Game
+                </button>
+                <button class="control-btn help" id="helpBtn">
+                    <span class="icon">❓</span> Help
+                </button>
+                <button class="control-btn settings" id="settingsBtn">
+                    <span class="icon">⚙️</span> Settings
+                </button>
+                <button class="control-btn exit" id="exitBtn">
+                    <span class="icon">🚪</span> Exit
+                </button>
+                <div class="status-indicator" id="statusIndicator">
+                    Game ready
+                </div>
+            </aside>
+
+            <main class="game-board">
+                <div class="chess-board" id="chessBoard"></div>
+            </main>
+
+            <aside class="game-history">
+                <h3>Move History</h3>
+                <div class="history-container" id="moveHistory"></div>
+                <div class="captured-pieces">
+                    <h3>Captured</h3>
+                    <div class="white-captured" id="whiteCaptured"></div>
+                    <div class="black-captured" id="blackCaptured"></div>
+                </div>
+            </aside>
+        </div>
+
+        <footer class="game-footer">
+            <p>Chess Master v2.0 | Designed for high performance</p>
+        </footer>
+    </div>
+
+    <!-- Help Modal -->
+    <div id="helpModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Chess Rules</h2>
+            <div class="rules-content">
+                <!-- Content same as previous version -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Game Settings</h2>
+            <div class="settings-options">
+                <div class="setting">
+                    <label for="soundToggle">Sound Effects</label>
+                    <input type="checkbox" id="soundToggle" checked>
+                </div>
+                <div class="setting">
+                    <label for="animationToggle">Animations</label>
+                    <input type="checkbox" id="animationToggle" checked>
+                </div>
+                <div class="setting">
+                    <label for="timeControl">Time Control (minutes)</label>
+                    <select id="timeControl">
+                        <option value="5">5</option>
+                        <option value="10" selected>10</option>
+                        <option value="15">15</option>
+                        <option value="30">30</option>
+                    </select>
+                </div>
+                <button class="save-settings" id="saveSettingsBtn">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="moveSound" src="sounds/move.mp3" preload="auto"></audio>
+    <audio id="captureSound" src="sounds/capture.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
